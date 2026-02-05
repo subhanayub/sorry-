@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accept my apology ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Poppins",sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ffe6eb,#ffd6e0,#fff0f5);
+  overflow:hidden;
+  perspective:1200px;
+}
+
+/* floating cinematic hearts */
+.bg-heart{
+  position:fixed;
+  bottom:-40px;
+  font-size:22px;
+  opacity:.55;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) rotate(0)}
+  to{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+
+.box{
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(20px);
+  padding:50px 28px;
+  border-radius:28px;
+  max-width:480px;
+  width:92%;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.25);
+  transform-style:preserve-3d;
+  transition:transform .25s ease;
+}
+
+.title-img{
+  height:80px;
+  border-radius:18px;
+  margin-right:10px;
+  vertical-align:middle;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+  animation:imgFloat 4s ease-in-out infinite;
+}
+
+@keyframes imgFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+h1{margin-top:0;color:#333}
+p{color:#444;font-size:17px;line-height:1.5}
+
+button{
+  padding:16px 32px;
+  margin:14px;
+  font-size:17px;
+  border:none;
+  border-radius:16px;
+  cursor:pointer;
+  transition:.35s;
+}
+
+#yesBtn{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:white;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+#yesBtn:hover{transform:scale(1.15)}
+
+#noBtn{
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  position:relative;
+}
+
+.gallery img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:14px;
+  margin:6px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+/* phone optimization */
+@media(max-width:520px){
+  .box{padding:36px 20px}
+  button{width:90%}
+  .gallery img{width:70px;height:70px}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="card">
+  <h1>
+    <img src="https://i.redd.it/aga40dtgjpua1.jpg" class="title-img">
+    Please Forgive Me ❤️
+  </h1>
+
+  <p>
+    My love, I know I made a mistake.  
+    Hurting you hurts me even more.  
+    You are my peace, my happiness, my everything.  
+    I promise to do better… please give me another chance.
+  </p>
+
+  <div class="gallery">
+    <!-- Add your personal photos here -->
+    <img src="https://i.redd.it/aga40dtgjpua1.jpg">
+  </div>
+
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No 💔</button>
+
+  
+</div>
+
+<script>
+const card=document.getElementById("card");
+const noBtn=document.getElementById("noBtn");
+
+/* 3D cinematic tilt */
+document.addEventListener("mousemove",e=>{
+const x=(window.innerWidth/2-e.pageX)/25;
+const y=(window.innerHeight/2-e.pageY)/25;
+card.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+
+/* impossible NO button */
+noBtn.addEventListener("mouseenter",()=>{
+const i=Math.floor(Math.random()*320)-160;
+const j=Math.floor(Math.random()*220)-110;
+noBtn.style.transform=`translate(${i}px,${j}px)`;
+});
+
+/* romantic hearts background */
+function hearts(){
+const h=document.createElement("div");
+h.className="bg-heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+}
+setInterval(hearts,800);
+
+/* yes surprise */
+document.getElementById("yesBtn").onclick=()=>{
+card.innerHTML=`
+<h1>I Love You Forever ❤️</h1>
+<p>
+Thank you for forgiving me.  
+I promise to protect your smile always.  
+You truly mean the world to me.
+</p>`;
+};
+</script>
+
+</body>
+</html>
